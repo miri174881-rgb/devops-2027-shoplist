@@ -1,3 +1,4 @@
+imagePullPolicy: Always
 backend:
   image:
     repository: ghcr.io/miri174881-rgb/shoplist-backend

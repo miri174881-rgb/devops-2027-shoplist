@@ -1,3 +1,4 @@
+imagePullPolicy: Never
 # backend-deployment.yml - the image we built, with passwords from the Secret
 apiVersion: apps/v1
 kind: Deployment
