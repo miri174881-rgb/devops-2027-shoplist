@@ -1,4 +1,4 @@
-imagePullPolicy: Never
+
 # backend-deployment.yml - the image we built, with passwords from the Secret
 apiVersion: apps/v1
 kind: Deployment
@@ -18,7 +18,7 @@ spec:
       containers:
         - name: backend
           image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag}}"             # the image we built in step 1, including the tag
-          imagePullPolicy: Never     # do not download: the image is already on this computer
+          imagePullPolicy: {{ .Values.imagePullPolicy }}     # do not download: the image is already on this computer
           env:
             - name: DB_HOST
               value: postgres            # name of the postgres Service. Not a secret, so written directly
